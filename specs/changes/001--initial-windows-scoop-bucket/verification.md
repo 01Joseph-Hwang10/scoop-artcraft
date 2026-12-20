@@ -47,6 +47,20 @@ upstream `SHA256SUMS.txt`).
 - `scoop search deckcraft-cli` resolves through the bucket.
 - `scoop status`: "Everything is ok!".
 
+## Publication and re-point (completes rollout)
+
+- Published as https://github.com/01Joseph-Hwang10/scoop-artcraft (public,
+  default branch `main`); raw manifest URLs serve correctly.
+- CI `workflow_dispatch` run passed in 34s: generator ran on ubuntu-latest,
+  confirmed no drift, committed nothing (expected no-op).
+- Test environment re-pointed from the local clone to the published URL:
+  `scoop bucket rm artcraft` + `scoop bucket add artcraft
+  https://github.com/01Joseph-Hwang10/scoop-artcraft` — 17 manifests
+  registered, `scoop search` resolves through the GitHub-sourced bucket.
+- End-to-end user path: `scoop uninstall deckcraft-cli` then `scoop install
+  artcraft/deckcraft-cli` from the published bucket — installed 0.20.0, hash
+  verified, `deckcraft-cli 0.20.0`, no portable markers in the app dir.
+
 ## Issues found and fixed during verification
 
 1. Scoop extracts archives verbatim and does not flatten a single top-level

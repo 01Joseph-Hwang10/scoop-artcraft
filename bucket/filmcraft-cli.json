@@ -7,11 +7,13 @@
   "architecture": {
     "64bit": {
       "url": "https://github.com/storytold/filmcraft/releases/download/v0.21.1/filmcraft-0.21.1-windows-x64-portable.zip",
-      "hash": "f30e9b77f48a443ad7a226b2a61e7eae12cb72a7cfa242213a768f46f6a14890"
+      "hash": "f30e9b77f48a443ad7a226b2a61e7eae12cb72a7cfa242213a768f46f6a14890",
+      "extract_dir": "filmcraft-0.21.1-windows-x64-portable"
     },
     "arm64": {
       "url": "https://github.com/storytold/filmcraft/releases/download/v0.21.1/filmcraft-0.21.1-windows-arm64-portable.zip",
-      "hash": "2b9a8466bf4b1710b3a3729a2426036050f550fac41f2a0481790a37a314484d"
+      "hash": "2b9a8466bf4b1710b3a3729a2426036050f550fac41f2a0481790a37a314484d",
+      "extract_dir": "filmcraft-0.21.1-windows-arm64-portable"
     }
   },
   "bin": "filmcraft-cli.exe",

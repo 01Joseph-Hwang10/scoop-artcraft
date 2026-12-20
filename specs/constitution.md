@@ -63,9 +63,11 @@ new entry in `specs/changes/`.
   elevation, no install scripts beyond `post_install` marker cleanup.
 - Layout probe at generation time: the generator reads each zip's central
   directory (ranged HTTP fetch, no full download) and requires `<app>-cli.exe`
-  at the archive root — after stripping the single top-level versioned
-  directory when one is present. The x64 and arm64 archives must agree on
-  layout, or generation fails.
+  at the archive root — flat archives are extracted as-is; archives with a
+  single top-level versioned directory carry a per-architecture `extract_dir`
+  pointing at it (Scoop, unlike Homebrew, does not flatten that directory
+  itself). The x64 and arm64 archives must agree on layout, or generation
+  fails.
 - Portable-mode markers (`portable`, `portable.txt`, `<app>-portable`, and
   `<app>-portable.txt`) switch the CLI into portable mode, storing settings
   inside the app directory — which `scoop update` replaces, losing settings.

@@ -7,11 +7,13 @@
   "architecture": {
     "64bit": {
       "url": "https://github.com/storytold/designcraft/releases/download/v0.23.0/designcraft-0.23.0-windows-x64-portable.zip",
-      "hash": "e03b9799bfb778c29c17e7fa39c3763095597701bc243fd988bfda85900a0f47"
+      "hash": "e03b9799bfb778c29c17e7fa39c3763095597701bc243fd988bfda85900a0f47",
+      "extract_dir": "designcraft-0.23.0-windows-x64-portable"
     },
     "arm64": {
       "url": "https://github.com/storytold/designcraft/releases/download/v0.23.0/designcraft-0.23.0-windows-arm64-portable.zip",
-      "hash": "ad6470e9e3d35bf55ab3f0e5b17f9cb631ef3885b40b7274517811b0e7a2adf0"
+      "hash": "ad6470e9e3d35bf55ab3f0e5b17f9cb631ef3885b40b7274517811b0e7a2adf0",
+      "extract_dir": "designcraft-0.23.0-windows-arm64-portable"
     }
   },
   "bin": "designcraft-cli.exe",

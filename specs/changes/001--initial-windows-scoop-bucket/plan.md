@@ -30,6 +30,10 @@ zip's central directory (no full downloads). All 17 apps ship:
 - `<app>-cli.exe` at the archive root after stripping the single top-level
   versioned directory (present in 15/17 apps; `photocraft` and `anicraft` ship
   flat archives), identically on x64 and arm64.
+- Windows-VM smoke testing surfaced one Scoop semantic: Scoop extracts archives
+  verbatim and does NOT flatten a single top-level directory (unlike Homebrew's
+  staging). Manifests therefore carry a per-architecture `extract_dir` pointing
+  at the versioned top directory when one exists.
 
 Portable-mode markers observed at the archive root:
 

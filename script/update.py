@@ -218,7 +218,7 @@ def analyze_layout(names: list, app: str, version: str, arch: str) -> dict:
     if unknown:
         fail(f"{app}/{arch}: unknown portable-marker-like files {unknown} at archive root")
 
-    return {"strips_top_dir": strips_top_dir, "markers": markers}
+    return {"strips_top_dir": strips_top_dir, "top_dir": top_dir, "markers": markers}
 
 
 def sha256_from_sums(sums_text: str, filename: str, app: str, tag: str) -> str:
@@ -277,28 +277,40 @@ def fetch_release(app: str, org: str) -> dict:
     arm64_layout = analyze_layout(
         zip_central_directory_names(asset_urls[arm64_name]), app, version, "arm64"
     )
-    if x64_layout != arm64_layout:
+    if x64_layout["markers"] != arm64_layout["markers"] or \
+            x64_layout["strips_top_dir"] != arm64_layout["strips_top_dir"]:
         fail(f"{app}: x64 and arm64 archive layouts disagree: {x64_layout} vs {arm64_layout}")
 
     return {
         "app": app, "org": org, "version": version, "tag": tag,
         "x64_url": asset_urls[x64_name], "arm64_url": asset_urls[arm64_name],
         "x64_sha256": x64_sha256, "arm64_sha256": arm64_sha256,
-        "markers": x64_layout["markers"],
+        "markers": x64_layout["markers"], "strips_top_dir": x64_layout["strips_top_dir"],
     }
 
 
 def render_manifest(info: dict, desc: str) -> str:
     app = info["app"]
+    version = info["version"]
+
+    def arch_entry(arch: str, url: str, sha256: str) -> dict:
+        entry = {"url": url, "hash": sha256}
+        if info["strips_top_dir"]:
+            # Scoop extracts archives verbatim (it does not flatten a single
+            # top-level directory like Homebrew does), so point extract_dir at
+            # the versioned top directory to land the CLI at the app root.
+            entry["extract_dir"] = f"{app}-{version}-windows-{arch}-portable"
+        return entry
+
     manifest = {
         "$schema": SCHEMA_URL,
-        "version": info["version"],
+        "version": version,
         "description": desc,
         "homepage": f"https://github.com/{info['org']}/{app}",
         "license": LICENSE_SPDX,
         "architecture": {
-            "64bit": {"url": info["x64_url"], "hash": info["x64_sha256"]},
-            "arm64": {"url": info["arm64_url"], "hash": info["arm64_sha256"]},
+            "64bit": arch_entry("x64", info["x64_url"], info["x64_sha256"]),
+            "arm64": arch_entry("arm64", info["arm64_url"], info["arm64_sha256"]),
         },
         "bin": f"{app}-cli.exe",
     }

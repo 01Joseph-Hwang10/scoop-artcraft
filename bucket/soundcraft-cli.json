@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+  "version": "0.21.0",
+  "description": "CLI for SoundCraft, the open-source audio workstation",
+  "homepage": "https://github.com/storytold/soundcraft",
+  "license": "MIT OR Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/storytold/soundcraft/releases/download/v0.21.0/soundcraft-0.21.0-windows-x64-portable.zip",
+      "hash": "52d35b6977e48404110b3a70f5b817191543d51906da609e12940d0abd89ae90"
+    },
+    "arm64": {
+      "url": "https://github.com/storytold/soundcraft/releases/download/v0.21.0/soundcraft-0.21.0-windows-arm64-portable.zip",
+      "hash": "6c0e6886adcbc5a850fc38db9eca0b1ad5ed502e92dc3092c2e0ecd991ceadb4"
+    }
+  },
+  "bin": "soundcraft-cli.exe",
+  "post_install": [
+    "Remove-Item -LiteralPath \"$dir\\portable.txt\" -Force -ErrorAction SilentlyContinue"
+  ],
+  "checkver": "github"
+}

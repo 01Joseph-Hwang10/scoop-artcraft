@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+  "version": "0.27.0",
+  "description": "CLI for EffectCraft, the open-source motion graphics and compositing app",
+  "homepage": "https://github.com/storytold/effectcraft",
+  "license": "MIT OR Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-windows-x64-portable.zip",
+      "hash": "304bb6a717a4776baaa6aebe8356d669fae64ba3e029f831bec70584c08bcb23"
+    },
+    "arm64": {
+      "url": "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-windows-arm64-portable.zip",
+      "hash": "888bed2ac19c6301531060c3c8d4c932f97a7f34e7bfb7b5f90729a723397a8b"
+    }
+  },
+  "bin": "effectcraft-cli.exe",
+  "post_install": [
+    "Remove-Item -LiteralPath \"$dir\\portable.txt\" -Force -ErrorAction SilentlyContinue"
+  ],
+  "checkver": "github"
+}

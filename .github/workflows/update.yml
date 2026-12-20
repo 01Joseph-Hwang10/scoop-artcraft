@@ -1,0 +1,52 @@
+name: Update manifests
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # daily, 06:00 UTC
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "apps.json"
+      - "script/**"
+      - "bucket/**"
+      - "README.md"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Drift check (pull_request)
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 script/update.py --check
+
+      # Constitution §7: scheduled/manual runs may push only mechanical
+      # regeneration output.
+      - name: Regenerate (schedule / dispatch)
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 script/update.py
+
+      - name: Commit regenerated manifests and README table
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "No manifest or README changes upstream."
+          else
+            git add bucket README.md
+            git commit -m "ci: regenerate manifests and README CLI table from upstream releases"
+            git push
+          fi

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+  "version": "0.5.0",
+  "description": "CLI for MaterialCraft, the open-source PBR material design app",
+  "homepage": "https://github.com/storytold/materialcraft",
+  "license": "MIT OR Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/storytold/materialcraft/releases/download/v0.5.0/materialcraft-0.5.0-windows-x64-portable.zip",
+      "hash": "57731c74da871ee9909d0fb6f05f9333884ce11ef4c42d69cf750d0f4439f167"
+    },
+    "arm64": {
+      "url": "https://github.com/storytold/materialcraft/releases/download/v0.5.0/materialcraft-0.5.0-windows-arm64-portable.zip",
+      "hash": "f3dad5f39c19f0823f6188844a209e04212214a9b11962d5a3f13f98b3b735b2"
+    }
+  },
+  "bin": "materialcraft-cli.exe",
+  "checkver": "github"
+}

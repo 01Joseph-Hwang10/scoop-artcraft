@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+  "version": "0.22.1",
+  "description": "CLI for CadCraft, the open-source CAD and drafting app",
+  "homepage": "https://github.com/storytold/cadcraft",
+  "license": "MIT OR Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/storytold/cadcraft/releases/download/v0.22.1/cadcraft-0.22.1-windows-x64-portable.zip",
+      "hash": "feb51315b88eb119a99de760734ce3dc9a10c611a5fbf7670eaeefaf6fa28bdf"
+    },
+    "arm64": {
+      "url": "https://github.com/storytold/cadcraft/releases/download/v0.22.1/cadcraft-0.22.1-windows-arm64-portable.zip",
+      "hash": "8d54bfa7f3bf00410ea240326a70a14be22e1ff4ae0c8dfc3ad6b862d5654428"
+    }
+  },
+  "bin": "cadcraft-cli.exe",
+  "post_install": [
+    "Remove-Item -LiteralPath \"$dir\\portable.txt\" -Force -ErrorAction SilentlyContinue"
+  ],
+  "checkver": "github"
+}

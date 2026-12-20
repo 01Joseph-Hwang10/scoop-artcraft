@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+  "version": "0.23.0",
+  "description": "CLI for LightCraft, the open-source non-destructive photo editor",
+  "homepage": "https://github.com/storytold/lightcraft",
+  "license": "MIT OR Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-windows-x64-portable.zip",
+      "hash": "e2098447cfe78dbbf4e0a52e73ea63f75eaa543b93ee5a3571cbbb0373965fe6"
+    },
+    "arm64": {
+      "url": "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-windows-arm64-portable.zip",
+      "hash": "443ba684c7325e8cd5368388a2545aa9b9c207c256c8fba358edcb97bc946d00"
+    }
+  },
+  "bin": "lightcraft-cli.exe",
+  "checkver": "github"
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+  "version": "0.20.0",
+  "description": "CLI for GridCraft, the open-source spreadsheet app",
+  "homepage": "https://github.com/storytold/gridcraft",
+  "license": "MIT OR Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-windows-x64-portable.zip",
+      "hash": "947fc02b71b3b9a7ee69fa4e3f3c769427349f2e2da588a2c06bf471021563ca"
+    },
+    "arm64": {
+      "url": "https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-windows-arm64-portable.zip",
+      "hash": "d938a30165695ae4a632c2bc0cc3ca5e39e43b0e63089879ce097d6415619855"
+    }
+  },
+  "bin": "gridcraft-cli.exe",
+  "checkver": "github"
+}

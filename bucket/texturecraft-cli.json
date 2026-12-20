@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+  "version": "0.7.4",
+  "description": "CLI for TextureCraft, the open-source PBR texture painting app",
+  "homepage": "https://github.com/storytold/texturecraft",
+  "license": "MIT OR Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/storytold/texturecraft/releases/download/v0.7.4/texturecraft-0.7.4-windows-x64-portable.zip",
+      "hash": "f46c6180e237eaad0a5b07ee509c1ea6f55fcbb837f74f527076e3fdee3b64d5"
+    },
+    "arm64": {
+      "url": "https://github.com/storytold/texturecraft/releases/download/v0.7.4/texturecraft-0.7.4-windows-arm64-portable.zip",
+      "hash": "7144df9f5b5da53f6a1dd3a596751ca19263d3ec3cbe159681b252014dfe06b7"
+    }
+  },
+  "bin": "texturecraft-cli.exe",
+  "checkver": "github"
+}

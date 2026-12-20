@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+  "version": "0.23.2",
+  "description": "CLI for PdfCraft, the open-source PDF reader and editor",
+  "homepage": "https://github.com/storytold/pdfcraft",
+  "license": "MIT OR Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-windows-x64-portable.zip",
+      "hash": "8ff837be2c27953da6e22eea943915e491352eb0c7e70440850d88712ab17f4d"
+    },
+    "arm64": {
+      "url": "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-windows-arm64-portable.zip",
+      "hash": "2f9ee816657e644263559555e1b60e68d211f1792ff44b9733aadda7d9430162"
+    }
+  },
+  "bin": "pdfcraft-cli.exe",
+  "post_install": [
+    "Remove-Item -LiteralPath \"$dir\\portable.txt\" -Force -ErrorAction SilentlyContinue"
+  ],
+  "checkver": "github"
+}

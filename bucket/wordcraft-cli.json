@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+  "version": "0.21.0",
+  "description": "CLI for WordCraft, the open-source word processor",
+  "homepage": "https://github.com/storytold/wordcraft",
+  "license": "MIT OR Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/storytold/wordcraft/releases/download/v0.21.0/wordcraft-0.21.0-windows-x64-portable.zip",
+      "hash": "84a967c288c661a6ed08575501e33608cc975da788725a1a3fce170a714b66e0"
+    },
+    "arm64": {
+      "url": "https://github.com/storytold/wordcraft/releases/download/v0.21.0/wordcraft-0.21.0-windows-arm64-portable.zip",
+      "hash": "e1266bb4ba3bc5060a4b6549864ecbd7f756ee950c4ff51b5bc042d8daa26ff7"
+    }
+  },
+  "bin": "wordcraft-cli.exe",
+  "checkver": "github"
+}

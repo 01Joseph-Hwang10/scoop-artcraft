@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+  "version": "0.23.0",
+  "description": "CLI for DesignCraft, the open-source page and layout design app",
+  "homepage": "https://github.com/storytold/designcraft",
+  "license": "MIT OR Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/storytold/designcraft/releases/download/v0.23.0/designcraft-0.23.0-windows-x64-portable.zip",
+      "hash": "e03b9799bfb778c29c17e7fa39c3763095597701bc243fd988bfda85900a0f47"
+    },
+    "arm64": {
+      "url": "https://github.com/storytold/designcraft/releases/download/v0.23.0/designcraft-0.23.0-windows-arm64-portable.zip",
+      "hash": "ad6470e9e3d35bf55ab3f0e5b17f9cb631ef3885b40b7274517811b0e7a2adf0"
+    }
+  },
+  "bin": "designcraft-cli.exe",
+  "post_install": [
+    "Remove-Item -LiteralPath \"$dir\\portable.txt\" -Force -ErrorAction SilentlyContinue"
+  ],
+  "checkver": "github"
+}

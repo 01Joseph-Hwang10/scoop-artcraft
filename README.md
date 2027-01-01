@@ -55,7 +55,7 @@ mismatched build.
 | `anicraft-cli` | [AniCraft](https://github.com/storytold/anicraft) — 2D vector animation | 0.4.0 |
 | `texturecraft-cli` | [TextureCraft](https://github.com/storytold/texturecraft) — PBR texture painting | 0.7.4 |
 | `materialcraft-cli` | [MaterialCraft](https://github.com/storytold/materialcraft) — PBR material design | 0.5.0 |
-| `craft-anything-cli` | [Craft Anything](https://github.com/storytold/craft-anything) — understand & rebuild software | 0.7.0 |
+| `craft-anything-cli` | [Craft Anything](https://github.com/storytold/craft-anything) — understand & rebuild software | 0.8.0 |
 <!-- generated:available-clis:end -->
 
 ## Notes
